@@ -1,0 +1,37 @@
+Resumo por rede:
+
+Rede 10.200.184.0/24:
+  - Porta 3306: 1 IPs acessíveis
+
+Rede 10.200.96.0/24:
+  - Porta 1521: 2 IPs acessíveis
+
+Rede 10.250.104.0/24:
+  - Porta 3306: 1 IPs acessíveis
+
+Rede 10.250.105.0/24:
+  - Porta 22: 50 IPs acessíveis
+  - Porta 80: 5 IPs acessíveis
+  - Porta 443: 5 IPs acessíveis
+  - Porta 3306: 2 IPs acessíveis
+  - Porta 5432: 1 IPs acessíveis
+  - Porta 7180: 1 IPs acessíveis
+  - Porta 7183: 1 IPs acessíveis
+  - Porta 8080: 6 IPs acessíveis
+  - Porta 8090: 1 IPs acessíveis
+  - Porta 8888: 2 IPs acessíveis
+  - Porta 9000: 9 IPs acessíveis
+  - Porta 9083: 1 IPs acessíveis
+  - Porta 10000: 1 IPs acessíveis
+  - Porta 18088: 1 IPs acessíveis
+  - Porta 21000: 3 IPs acessíveis
+  - Porta 21050: 3 IPs acessíveis
+
+Rede 10.30.60.0/24:
+  - Porta 1521: 1 IPs acessíveis
+
+Rede 10.49.0.0/24:
+  - Porta 6443: 1 IPs acessíveis
+
+Rede 10.49.1.0/24:
+  - Porta 6443: 1 IPs acessíveis
