@@ -1,11 +1,11 @@
 import socket
+import sys
+from collections import defaultdict
 from ipaddress import IPv4Network, ip_network
 from multiprocessing import Pool
-from collections import defaultdict
-from typing import List, Tuple, Dict
+from typing import Dict, List, Tuple
 
 from loguru import logger
-import sys
 
 
 def parse_targets(file_path: str) -> List[Tuple[str, int]]:
@@ -77,7 +77,8 @@ def generate_network_report(
 
     for ip, ports in results.items():
         # Extrai a rede /24 (primeiros 3 octetos)
-        network = ".".join(ip.split(".")[:3]) + ".0/24"
+        network_prefix = ".".join(ip.split(".")[:3])
+        network = f"{network_prefix}.0/24"
 
         for port, status in ports.items():
             if status:
@@ -93,7 +94,8 @@ def save_reports(network_report: Dict[str, Dict[int, List[str]]]):
             f.write(f"\n=== Rede {network} ===\n")
             for port in sorted(network_report[network].keys()):
                 ips = network_report[network][port]
-                f.write(f"Porta {port} aberta em {len(ips)} IPs:\n")
+                message = f"Porta {port} aberta em {len(ips)} IPs:\n"
+                f.write(message)
                 for ip in sorted(ips):
                     f.write(f"  - {ip}\n")
 

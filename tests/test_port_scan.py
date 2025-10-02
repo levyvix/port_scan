@@ -1,13 +1,9 @@
 import socket
 from io import StringIO
 from unittest.mock import Mock
-from port_scan.port_scan import (
-    parse_targets,
-    check_port,
-    scan_targets,
-    generate_network_report,
-    save_reports,
-)
+
+from port_scan.port_scan import (check_port, generate_network_report,
+                                 parse_targets, save_reports, scan_targets)
 
 
 def test_parse_targets(monkeypatch):
@@ -119,8 +115,22 @@ def test_save_reports(monkeypatch):
     }
     save_reports(network_report)
 
-    expected_redes = "\n=== Rede 192.168.1.0/24 ===\nPorta 80 aberta em 2 IPs:\n  - 192.168.1.1\n  - 192.168.1.2\n\n=== Rede 192.168.2.0/24 ===\nPorta 22 aberta em 1 IPs:\n  - 192.168.2.1\n"
-    expected_resumido = "Resumo por rede:\n\nRede 192.168.1.0/24:\n  - Porta 80: 2 IPs acessíveis\n\nRede 192.168.2.0/24:\n  - Porta 22: 1 IPs acessíveis\n"
+    expected_redes = (
+        "\n=== Rede 192.168.1.0/24 ===\n"
+        "Porta 80 aberta em 2 IPs:\n"
+        "  - 192.168.1.1\n"
+        "  - 192.168.1.2\n"
+        "\n=== Rede 192.168.2.0/24 ===\n"
+        "Porta 22 aberta em 1 IPs:\n"
+        "  - 192.168.2.1\n"
+    )
+    expected_resumido = (
+        "Resumo por rede:\n"
+        "\nRede 192.168.1.0/24:\n"
+        "  - Porta 80: 2 IPs acessíveis\n"
+        "\nRede 192.168.2.0/24:\n"
+        "  - Porta 22: 1 IPs acessíveis\n"
+    )
 
     assert files["relatorio_redes.txt"].content == expected_redes
     assert files["relatorio_resumido.txt"].content == expected_resumido
