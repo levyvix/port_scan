@@ -1,11 +1,43 @@
+# Python
 # Python-generated files
 __pycache__/
-*.py[oc]
-build/
-dist/
-wheels/
-*.egg-info
+*.py[cod]
+*.egg
+*.egg-info/
+*.whl
+*.pyc
+*.pyd
+*.so
 
-# Virtual environments
-.venv
-.*_cache
+# Distribution / build outputs
+/dist/
+/build/
+/wheels/
+htmlcov/
+.tox/
+.coverage
+.coverage.*
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environment
+.venv/
+venv/
+env/
+/site/
+
+# IDEs and editors
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Data files
+ips_formatados.txt
+relatorio_redes.txt
+relatorio_resumido.txt
